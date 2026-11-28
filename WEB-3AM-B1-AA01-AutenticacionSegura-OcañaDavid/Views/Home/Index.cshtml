@@ -1,0 +1,72 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="text-center py-5 rounded-4 shadow-sm mb-5" style="background: linear-gradient(135deg, #ffffff 0%, #f1f3f5 100%);">
+    <h1 class="display-3 fw-bold" style="color: #0d6efd;">AutoSecure</h1>
+    <h4 class="text-secondary mb-4">Gestión Segura para tu Taller Automotriz</h4>
+    <p class="lead text-muted mx-auto" style="max-width: 600px;">
+        Protege el acceso a tu sistema con autenticación de vanguardia, roles definidos y recuperación de cuenta en tiempo real.
+    </p>
+    
+    <div class="mt-4">
+        @if (SignInManager.IsSignedIn(User))
+        {
+            <!-- SI YA INICIÓ SESIÓN, MOSTRAMOS ESTO -->
+            <h5 class="text-success mb-3">¡Bienvenido de nuevo, @User.Identity?.Name!</h5>
+            
+            @if (User.IsInRole("Administrador"))
+            {
+                <a class="btn btn-warning btn-lg px-5 shadow fw-bold text-dark" asp-area="" asp-controller="Admin" asp-action="Usuarios">
+                    Ir al Panel de Administración
+                </a>
+            }
+            else
+            {
+                <a class="btn btn-success btn-lg px-5 shadow" asp-area="Identity" asp-page="/Account/Manage/Index">
+                    Ir a mi Perfil
+                </a>
+            }
+        }
+        else
+        {
+            <!-- SI NO HA INICIADO SESIÓN, MOSTRAMOS ESTO -->
+            <a class="btn btn-primary btn-lg px-5 me-2 shadow" asp-controller="Account" asp-action="Login">Iniciar Sesión</a>
+            <a class="btn btn-outline-dark btn-lg px-5 shadow" asp-area="Identity" asp-page="/Account/Register">Crear Cuenta</a>
+        }
+    </div>
+</div>
+
+<div class="row g-4 text-center">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0 rounded-4">
+            <div class="card-body p-4">
+                <div class="display-5 text-success mb-3">🛡️</div>
+                <h5 class="card-title fw-bold">Seguridad Avanzada</h5>
+                <p class="card-text text-muted">Contraseñas encriptadas y bloqueo automático tras 5 intentos fallidos.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0 rounded-4">
+            <div class="card-body p-4">
+                <div class="display-5 text-info mb-3">✉️</div>
+                <h5 class="card-title fw-bold">Recuperación Real</h5>
+                <p class="card-text text-muted">Recupera tu contraseña mediante enlaces seguros enviados a tu correo electrónico.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0 rounded-4">
+            <div class="card-body p-4">
+                <div class="display-5 text-warning mb-3">👥</div>
+                <h5 class="card-title fw-bold">Gestión de Roles</h5>
+                <p class="card-text text-muted">Administradores con control total y clientes con acceso a su propio perfil.</p>
+            </div>
+        </div>
+    </div>
+</div>

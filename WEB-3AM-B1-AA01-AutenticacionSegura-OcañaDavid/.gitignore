@@ -1,0 +1,5 @@
+﻿secrets.json
+appsettings.json
+bin/
+obj/
+.vs/
